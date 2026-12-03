@@ -1,29 +1,71 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#fff1d6"><title>Meu Mundinho de Colorir</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff1d6"><title>Meu Mundinho de Colorir</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#fff1d6;color:#263238;font-family:Arial,sans-serif}.wrap{max-width:850px;margin:auto;padding:12px}header{text-align:center;padding:8px}h1{font-size:clamp(25px,5vw,38px);margin:5px}.muted{color:#667}.sheet{background:white;border:2px solid #eee;border-radius:18px;padding:10px;box-shadow:0 3px 12px #0000000d}.top{display:flex;justify-content:space-between;gap:8px;font-weight:bold;margin:5px}.art{width:100%;max-height:58vh;display:block;touch-action:manipulation}.part{fill:white;stroke:#222;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;cursor:pointer}.part:active{opacity:.8}.line{fill:none;stroke:#222;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.palette{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px}.swatch{width:39px;height:39px;padding:0;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #999}.swatch.selected{outline:3px solid #263238}.controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px}.btn{border:0;border-radius:12px;background:#263238;color:white;padding:12px 17px;font-size:16px;font-weight:bold}.btn:disabled{opacity:.4}.footer{text-align:center;color:#667;font-size:13px;margin:10px}
-</style></head><body><div class="wrap"><header><h1>🌈 Meu Mundinho de Colorir</h1><div class="muted">Escolha uma cor e toque nas partes do desenho!</div></header>
+*{box-sizing:border-box}body{margin:0;background:#fff1d6;color:#263238;font-family:Arial,sans-serif}.wrap{max-width:850px;margin:auto;padding:12px}header{text-align:center;padding:8px}h1{font-size:clamp(25px,5vw,38px);margin:5px}.muted{color:#667}.sheet{background:white;border:2px solid #eee;border-radius:18px;padding:10px;box-shadow:0 3px 12px #0000000d}.top{display:flex;justify-content:space-between;gap:8px;font-weight:bold;margin:5px}.art{width:100%;max-height:58vh;display:block;touch-action:manipulation}.part{fill:white;stroke:#222;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;cursor:pointer}.line{fill:none;stroke:#222;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}.palette{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px}.swatch{width:39px;height:39px;padding:0;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #999}.swatch.selected{outline:3px solid #263238}.controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px}.btn{border:0;border-radius:12px;background:#263238;color:white;padding:12px 17px;font-size:16px;font-weight:bold}.btn:disabled{opacity:.4}.footer{text-align:center;color:#667;font-size:13px;margin:10px}
+@media print{body{background:white}.wrap{max-width:none;padding:0}.wrap>header,.palette,.controls,.footer{display:none!important}.sheet{border:0;box-shadow:none;padding:0}.top{font-size:18px;padding:8px 20px}.art{width:100%;height:250mm;max-height:none;page-break-after:always}.art:last-child{page-break-after:auto}}
+</style></head><body><div class="wrap"><header><h1>🌈 Meu Mundinho de Colorir</h1><div class="muted">Escolha uma cor e toque nas partes do desenho. Para imprimir, use a opção Imprimir.</div></header>
 <div class="sheet"><div class="top"><span id="title"></span><span id="count"></span></div><svg id="art" class="art" viewBox="0 0 600 420" role="img" aria-label="Desenho para colorir"></svg>
-<div class="palette" id="palette"></div><div class="controls"><button class="btn" id="prev">◀ Anterior</button><button class="btn" id="clear">Limpar página</button><button class="btn" id="next">Próxima ▶</button></div><div class="footer">Página <span id="num"></span> de 100 · Toque nas áreas para pintar</div></div></div>
+<div class="palette" id="palette"></div><div class="controls"><button class="btn" id="prev">◀ Anterior</button><button class="btn" id="clear">Limpar página</button><button class="btn" id="next">Próxima ▶</button><button class="btn" id="print">Imprimir livro</button></div><div class="footer">Página <span id="num"></span> de 100 · Toque nas áreas para pintar</div></div></div>
 <script>
 const themes=["Sol e nuvem","Casinha feliz","Gatinho","Cachorrinho","Borboleta","Flor grande","Arco-íris","Peixinho","Barquinho","Bola","Maçã","Banana","Morango","Melancia","Sorvete","Bolo","Pipa","Balão","Foguete","Estrela","Lua e estrelas","Árvore","Cogumelo","Abelhinha","Joaninha","Caracol","Tartaruga","Coelhinho","Ursinho","Leão","Elefante","Girafa","Macaco","Zebra","Panda","Dinossauro","Unicórnio","Cavalo","Ovelhinha","Pintinho","Galinha","Patinho","Coruja","Passarinho","Caranguejo","Polvo","Baleia","Golfinho","Sereia","Castelo","Coroa","Princesa","Príncipe","Dragão amigo","Trenzinho","Carro","Ônibus","Avião","Helicóptero","Bicicleta","Robô","Astronauta","Planeta","Saturno","Cometa","Presente","Pião","Pula-pula","Pipa no céu","Chuva","Guarda-chuva","Botas","Sorvete no palito","Pirulito","Cupcake","Biscoito","Xícara","Bule","Panela","Colher","Escova de dentes","Coração","Mãozinha","Rosto feliz","Menino brincando","Menina brincando","Família","Amiguinhos","Parquinho","Escorregador","Balanço","Areia e baldinho","Castelo de areia","Praia","Montanha","Floresta","Lago","Borboleta e flor","Jardim","Mundo feliz"];
 const colors=['#ff595e','#ffca3a','#8ac926','#1982c4','#6a4c93','#f72585','#fb8500','#90e0ef','#bde0fe','#caffbf','#e9c46a','#d8b4fe','#f4a261','#84a59d','#ffc8dd','#ffffff'];
 let page=0,color=colors[0],paint={};
 const palette=document.getElementById('palette'),art=document.getElementById('art');
 colors.forEach((c,i)=>{let b=document.createElement('button');b.className='swatch'+(i===0?' selected':'');b.style.background=c;b.setAttribute('aria-label','Escolher cor');b.onclick=()=>{color=c;document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')};palette.appendChild(b)});
-function shape(type,x,y,s,rot=0){let t='';
-if(type===0)t='<circle class="part" cx="0" cy="0" r="'+s+'"/>';
-if(type===1)t='<rect class="part" x="'+(-s)+'" y="'+(-s*.72)+'" width="'+(2*s)+'" height="'+(1.44*s)+'" rx="12"/>';
-if(type===2)t='<path class="part" d="M 0 '+(-s)+' C '+(s*1.2)+' '+(-s*.5)+' '+(s*1.2)+' '+(s*.7)+' 0 '+s+' C '+(-s*1.2)+' '+(s*.7)+' '+(-s*1.2)+' '+(-s*.5)+' 0 '+(-s)+' Z"/>';
-if(type===3)t='<path class="part" d="M '+(-s)+' '+(s*.5)+' L 0 '+(-s)+' L '+s+' '+(s*.5)+' Z"/>';
-return '<g transform="translate('+x+' '+y+') rotate('+rot+')">'+t+'</g>'}
-function draw(){document.getElementById('title').textContent=themes[page];document.getElementById('num').textContent=page+1;document.getElementById('count').textContent='🎨 '+Object.keys(paint[page]||{}).length+' pintadas';let k=page%10;let nodes=[];
-nodes.push(shape(0,300,205,88,0),shape(1,300,315,95,0),shape(2,190,170,45,-20),shape(2,410,170,45,20),shape(3,300,95,65,0),shape(0,125,310,36),shape(0,475,310,36),shape(1,300,205,38,0));
-if(k%2===0)nodes.push(shape(0,230,305,25),shape(0,370,305,25),shape(3,300,25,24));
-if(k%3===0)nodes.push(shape(2,100,100,30),shape(2,500,100,30));
-if(k%4===0)nodes.push(shape(1,110,220,40),shape(1,490,220,40));
-art.innerHTML='<rect x="3" y="3" width="594" height="414" rx="18" fill="#fff" stroke="#ddd" stroke-width="3"/>'+nodes.join('')+'<path class="line" d="M260 205 Q300 235 340 205 M270 255 Q300 275 330 255"/>';
-art.querySelectorAll('.part').forEach((el,i)=>{let key=String(i);el.dataset.key=key;el.style.fill=(paint[page]&&paint[page][key])||'white';el.addEventListener('click',()=>{if(!paint[page])paint[page]={};paint[page][key]=color;el.style.fill=color;document.getElementById('count').textContent='🎨 '+Object.keys(paint[page]).length+' pintadas';try{localStorage.setItem('mundinho-paint',JSON.stringify(paint))}catch(e){}})});
-document.getElementById('prev').disabled=page===0;document.getElementById('next').disabled=page===99}
-try{paint=JSON.parse(localStorage.getItem('mundinho-paint')||'{}')}catch(e){};document.getElementById('prev').onclick=()=>{page--;draw()};document.getElementById('next').onclick=()=>{page++;draw()};document.getElementById('clear').onclick=()=>{delete paint[page];draw();try{localStorage.setItem('mundinho-paint',JSON.stringify(paint))}catch(e){}};draw();
+function el(tag,a){return '<'+tag+' '+Object.entries(a).map(([k,v])=>k+'="'+v+'"').join(' ')+'/>'}
+function path(d){return '<path class="part" d="'+d+'"/>'}
+function circle(x,y,r){return el('circle',{class:'part',cx:x,cy:y,r})}
+function rect(x,y,w,h,rx=8){return el('rect',{class:'part',x,y,width:w,height:h,rx})}
+function line(d){return '<path class="line" d="'+d+'"/>'}
+function drawing(n){
+let a=[];
+switch(n){
+case 0:a=[circle(300,190,85),circle(115,100,38),circle(485,100,38),path('M90 300 Q120 260 150 300 Q180 260 210 300'),path('M390 300 Q420 260 450 300 Q480 260 510 300')];break;
+case 1:a=[path('M160 205 L300 95 L440 205 L420 205 L420 340 L180 340 L180 205 Z'),rect(260,245,80,95),rect(205,225,42,42),rect(353,225,42,42),path('M145 205 L300 75 L455 205 Z')];break;
+case 2:case 3:case 27:case 28:case 29:case 30:case 31:case 32:case 33:case 34:case 35:case 36:case 37:case 38:case 39:case 40:case 41:case 42:case 43:
+a=[circle(300,230,105),circle(215,135,42),circle(385,135,42),circle(265,220,10),circle(335,220,10),path('M280 270 Q300 290 320 270'),path('M220 280 Q170 310 205 345'),path('M380 280 Q430 310 395 345')];if(n===30||n===31)a.push(path('M255 145 L270 85 L290 145'),path('M310 145 L330 85 L345 145'));if(n===35)a.push(path('M230 165 L260 115 L280 165 L310 115 L340 165 L370 115'));break;
+case 4:case 23:case 24:case 97:
+a=[circle(300,210,28),path('M280 195 Q180 60 140 170 Q130 250 275 225'),path('M320 195 Q420 60 460 170 Q470 250 325 225'),path('M280 225 Q160 300 180 350 Q260 370 300 235'),path('M320 225 Q440 300 420 350 Q340 370 300 235')];break;
+case 5:case 21:case 98:
+a=[path('M300 190 Q230 90 170 160 Q110 240 300 340 Q490 240 430 160 Q370 90 300 190 Z'),rect(286,320,28,75),path('M300 355 Q230 300 200 330'),path('M300 370 Q370 300 405 330')];break;
+case 6:a=[path('M120 300 Q180 180 240 300 Q300 180 360 300 Q420 180 480 300'),path('M120 300 Q180 220 240 300 Q300 220 360 300 Q420 220 480 300'),circle(120,300,16),circle(480,300,16)];break;
+case 7:case 44:case 45:case 46:case 47:
+a=[path('M140 210 Q300 90 460 210 Q300 330 140 210 Z'),circle(365,205,35),path('M140 210 L75 145 L75 275 Z'),circle(385,195,7)];break;
+case 8:case 54:case 55:case 56:case 57:case 58:case 59:
+a=[path('M110 270 L490 270 L430 340 L180 340 Z'),path('M280 270 L280 125 L400 270 Z'),path('M265 260 L165 260 L265 150 Z'),rect(270,340,35,18)];break;
+case 9:case 66:case 67:case 68:
+a=[circle(300,220,120),path('M180 220 Q300 90 420 220 Q300 350 180 220 Z'),circle(260,190,10),circle(340,190,10)];break;
+case 10:case 11:case 12:case 13:
+a=[path('M300 145 C190 95 150 205 190 290 C230 380 370 380 410 290 C450 205 410 95 300 145 Z'),path('M300 145 Q290 100 320 70 Q350 65 365 90'),path('M310 110 Q370 55 420 95 Q380 140 310 110')];if(n===11)a=[path('M180 190 Q220 90 370 115 Q455 130 410 235 Q340 330 220 290 Q160 270 180 190 Z'),path('M350 120 Q365 75 400 80')];break;
+case 14:case 71:case 72:case 73:
+a=[path('M220 125 L380 125 L350 280 Q300 340 250 280 Z'),circle(300,115,80),path('M250 315 L350 315 L330 370 L270 370 Z')];break;
+case 15:case 74:case 75:
+a=[rect(190,180,220,160,20),path('M170 180 L300 95 L430 180 Z'),circle(300,245,40),path('M240 180 Q260 135 280 180 Q300 135 320 180 Q340 135 360 180')];break;
+case 16:case 17:case 64:case 65:
+a=[path('M300 80 L335 185 L450 185 L355 250 L390 360 L300 290 L210 360 L245 250 L150 185 L265 185 Z'),path('M300 80 L300 290')];break;
+case 18:case 61:case 62:case 63:
+a=[path('M300 65 L390 260 L300 340 L210 260 Z'),circle(300,220,32),path('M210 260 L160 330 L245 300 M390 260 L440 330 L355 300'),path('M265 120 L335 120')];break;
+case 19:case 20:case 22:case 25:case 26:
+a=[circle(300,210,115),circle(260,185,12),circle(340,185,12),path('M255 255 Q300 300 345 255'),path('M190 120 Q300 35 410 120')];break;
+case 48:case 49:case 50:case 51:case 52:case 53:
+a=[rect(130,220,340,150),path('M110 220 L180 130 L250 220 L320 130 L390 220 L470 220'),rect(260,275,80,95),rect(175,260,55,55),rect(370,260,55,55)];break;
+case 60:a=[rect(210,125,180,210,25),rect(160,170,50,120),rect(390,170,50,120),circle(265,205,18),circle(335,205,18),rect(255,270,90,30)];break;
+case 69:case 70:a=[path('M160 300 Q300 80 440 300 Z'),path('M110 300 Q300 260 490 300'),path('M180 300 L160 370 M420 300 L440 370')];break;
+case 76:case 77:case 78:case 79:case 80:case 81:
+a=[rect(200,180,200,170,25),path('M230 180 Q230 90 300 90 Q370 90 370 180'),circle(260,250,15),circle(340,250,15),path('M260 300 Q300 325 340 300')];break;
+case 82:case 83:case 84:case 85:case 86:case 87:
+a=[circle(300,200,120),circle(260,175,12),circle(340,175,12),path('M250 250 Q300 300 350 250'),path('M180 330 Q300 370 420 330')];break;
+default:a=[circle(300,210,120),circle(260,180,12),circle(340,180,12),path('M250 260 Q300 300 350 260'),path('M180 340 Q300 370 420 340')];
+}
+return a;
+}
+function renderSvg(i,interactive=true){
+let pieces=drawing(i).map((s,j)=>{let key=String(j),fill=paint[i]?.[key]||'#fff';return s.replace(/class="part"/g,'class="part" data-key="'+key+'" style="fill:'+fill+'"')}).join('');
+return '<rect x="3" y="3" width="594" height="414" rx="18" fill="#fff" stroke="#ddd" stroke-width="3"/>'+pieces;
+}
+function draw(){document.getElementById('title').textContent=themes[page];document.getElementById('num').textContent=page+1;document.getElementById('count').textContent='🎨 '+Object.keys(paint[page]||{}).length+' pintadas';art.innerHTML=renderSvg(page);art.querySelectorAll('.part').forEach(el=>el.addEventListener('click',()=>{let key=el.dataset.key;if(!paint[page])paint[page]={};paint[page][key]=color;el.style.fill=color;document.getElementById('count').textContent='🎨 '+Object.keys(paint[page]).length+' pintadas';try{localStorage.setItem('mundinho-paint',JSON.stringify(paint))}catch(e){}}));document.getElementById('prev').disabled=page===0;document.getElementById('next').disabled=page===99}
+try{paint=JSON.parse(localStorage.getItem('mundinho-paint')||'{}')}catch(e){}
+document.getElementById('prev').onclick=()=>{page--;draw()};document.getElementById('next').onclick=()=>{page++;draw()};document.getElementById('clear').onclick=()=>{delete paint[page];draw();try{localStorage.setItem('mundinho-paint',JSON.stringify(paint))}catch(e){}};
+document.getElementById('print').onclick=()=>{let w=window.open('','_blank');if(!w){alert('Permita abrir a janela de impressão no navegador.');return;}let pages=themes.map((t,i)=>'<section><h2>'+t+'</h2><svg viewBox="0 0 600 420">'+renderSvg(i,false)+'</svg></section>').join('');w.document.write('<html lang="pt-BR"><head><title>Meu Mundinho de Colorir</title><style>body{font-family:Arial;margin:0}section{height:98vh;page-break-after:always;padding:10mm;box-sizing:border-box}h2{text-align:center;font-size:18pt}svg{width:100%;height:85%;} .part{fill:white;stroke:#111;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}.line{fill:none;stroke:#111;stroke-width:4}</style></head><body>'+pages+'</body></html>');w.document.close();setTimeout(()=>w.print(),500)};
+draw();
 </script></body></html>
